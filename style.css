@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:transparent;}
+#video{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scaleX(-1); /* mirror so hand feels natural */
+}
+#canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none; /* toolbar handles interactions */
+}
+.toolbar{
+  position:fixed;
+  top:10px;
+  left:10px;
+  background:rgba(255,255,255,0.85);
+  padding:8px;
+  border-radius:8px;
+  z-index:20;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-family:system-ui,Segoe UI,Roboto,Arial;
+}
+.toolbar input[type=color]{width:40px;height:28px;padding:0;border:0;background:none}
+#status{font-size:14px;color:#333;margin-left:8px}
+button{padding:6px 8px;border-radius:6px;border:1px solid #aaa;background:#fff;cursor:pointer}
+button:active{transform:translateY(1px)}
+@media (max-width:600px){
+  .toolbar{flex-wrap:wrap;gap:6px;font-size:13px}
+}
